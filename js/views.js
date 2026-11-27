@@ -55,6 +55,7 @@ const App = {
           <button class="btn secondary" id="m-cancel">${Lang.t("common.cancel")}</button>
         </div></div>`;
       const input = App.modal.querySelector("#m-input");
+      Voice.attach(input);
       input.focus();
       App.modal.querySelector("#m-ok").onclick = () => { App.closeModal(); resolve(input.value); };
       App.modal.querySelector("#m-cancel").onclick = () => { App.closeModal(); resolve(null); };
@@ -196,6 +197,7 @@ const App = {
           <textarea id="f-desc">${App.esc(p?.description)}</textarea></div>
         <button class="btn" id="f-save">${Lang.t("common.save")}</button>
       </div>`);
+    Voice.attach(App.el.querySelector("#f-desc"));
     App.el.querySelector("#f-save").onclick = async () => {
       const name = App.el.querySelector("#f-name").value.trim();
       if (!name) { App.el.querySelector("#f-name").focus(); return; }
@@ -318,6 +320,8 @@ const App = {
     </div>`;
     App.set(html);
 
+    Voice.attach(App.el.querySelector("#v-desc"));
+
     const finish = App.el.querySelector("#finish");
     if (finish) finish.onclick = async () => {
       v.endDate = Date.now(); await Store.updateVisit(v); App.viewVisit(id);
@@ -372,6 +376,8 @@ const App = {
       <button class="btn danger" id="p-del">🗑 ${Lang.t("photos.delete")}</button>
     </div>`;
     App.set(html);
+
+    Voice.attach(App.el.querySelector("#p-cap"));
 
     App.el.querySelector("#p-cap").onchange = async e => {
       p.caption = e.target.value; await Store.updatePhoto(p);
@@ -550,6 +556,8 @@ const App = {
       <button class="btn" id="d-save">${Lang.t("common.save")}</button>
       ${d ? `<button class="btn danger" id="d-del" style="margin-top:10px">${Lang.t("defect.delete")}</button>` : ""}`);
 
+    Voice.attach(App.el.querySelector("#d-desc"));
+
     App.el.querySelector("#d-save").onclick = async () => {
       const title = App.el.querySelector("#d-title").value.trim();
       if (!title) { App.el.querySelector("#d-title").focus(); return; }
@@ -659,6 +667,8 @@ const App = {
       </div>
       <button class="btn" id="t-save">${Lang.t("common.save")}</button>
       ${t ? `<button class="btn danger" id="t-del" style="margin-top:10px">${Lang.t("common.delete")}</button>` : ""}`);
+
+    Voice.attach(App.el.querySelector("#t-desc"));
 
     App.el.querySelector("#t-proj").onchange = async e => {
       // refresh defect options when project changes

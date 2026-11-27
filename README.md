@@ -16,6 +16,8 @@ auf dem iPhone, ohne Apple-Entwicklerkonto, ohne Mac.
   der App-Sprache (Franzoesisch / Englisch / Arabisch mit RTL)
 - Projekt-Export als ZIP (manifest.json + alle Fotos)
 - Sprachen: FR (Standard) / EN / AR — komplettes RTL-Layout bei Arabisch
+- Spracheingabe (Diktat) an allen Beschreibungsfeldern — Erkennungssprache
+  getrennt waehlbar (FR/EN/AR), Text wird an vorhandenen Text angehaengt
 - Alle Daten lokal im Browser (IndexedDB), nichts verlaesst das Geraet
 
 ## Schnellstart (Heimnetz)
@@ -81,3 +83,11 @@ SiteReportWeb/
 - **Daten:** liegen in IndexedDB auf dem iPhone. Safari-Website-Daten
   loeschen = Daten weg. Regelmaessig ZIP-Export machen.
 - **Belegter Speicher:** unter *Einstellungen* sichtbar.
+- **Spracheingabe:** Der Mikro-Button an Textfeldern nutzt die Web Speech
+  API und braucht zwingend **HTTPS oder localhost** — ueber
+  `http://<LAN-IP>` ist er nicht verfuegbar (verstaendliche Meldung).
+  Ausserdem laeuft die Erkennung auf dem iPhone ueber Apples Dienst, also
+  online. **Alternative, die immer funktioniert (auch offline +
+  Arabisch):** die Mikro-Taste der iOS-Tastatur — iOS diktiert on-device
+  direkt in jedes Textfeld. Sprache dafuer in den iOS-Tastaturen
+  hinterlegen (Einstellungen → Allgemein → Tastatur → Diktieren).

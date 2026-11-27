@@ -110,7 +110,18 @@ const I18N = {
     "common.back": "Retour",
     "export.error": "L'export a échoué.",
     "export.creating": "Création de l'export…",
-    "export.download": "Télécharger le ZIP"
+    "export.download": "Télécharger le ZIP",
+    "voice.start": "Dicter",
+    "voice.stop": "Arrêter",
+    "voice.recording": "Enregistrement… toucher pour arrêter",
+    "voice.lang": "Langue de dictée",
+    "voice.unsupported": "Reconnaissance vocale indisponible ici (HTTPS requis).",
+    "voice.denied": "Autorisation du micro refusée. L'autoriser dans les réglages Safari.",
+    "voice.noSpeech": "Aucune parole détectée.",
+    "voice.networkError": "La reconnaissance vocale nécessite une connexion internet (service Apple).",
+    "voice.langUnsupported": "Cette langue n'est pas prise en charge.",
+    "voice.dictHint": "Astuce : le micro du clavier iPhone fonctionne aussi hors ligne.",
+    "voice.error": "Erreur de reconnaissance vocale."
   },
   en: {
     "tab.projects": "Projects",
@@ -220,7 +231,18 @@ const I18N = {
     "common.back": "Back",
     "export.error": "The export failed.",
     "export.creating": "Creating export…",
-    "export.download": "Download ZIP"
+    "export.download": "Download ZIP",
+    "voice.start": "Dictate",
+    "voice.stop": "Stop",
+    "voice.recording": "Recording… tap to stop",
+    "voice.lang": "Dictation language",
+    "voice.unsupported": "Speech recognition isn't available here (HTTPS required).",
+    "voice.denied": "Microphone permission denied. Allow it in Safari settings.",
+    "voice.noSpeech": "No speech detected.",
+    "voice.networkError": "Speech recognition needs an internet connection (Apple service).",
+    "voice.langUnsupported": "This language isn't supported.",
+    "voice.dictHint": "Tip: the iPhone keyboard's mic key also works offline.",
+    "voice.error": "Speech recognition error."
   },
   ar: {
     "tab.projects": "المشاريع",
@@ -330,7 +352,18 @@ const I18N = {
     "common.back": "رجوع",
     "export.error": "فشل التصدير.",
     "export.creating": "جارٍ إنشاء التصدير…",
-    "export.download": "تنزيل ZIP"
+    "export.download": "تنزيل ZIP",
+    "voice.start": "إملاء",
+    "voice.stop": "إيقاف",
+    "voice.recording": "جارٍ التسجيل… اضغط للإيقاف",
+    "voice.lang": "لغة الإملاء",
+    "voice.unsupported": "التعرف على الكلام غير متاح هنا (يتطلب HTTPS).",
+    "voice.denied": "تم رفض إذن الميكروفون. اسمح به في إعدادات Safari.",
+    "voice.noSpeech": "لم يتم رصد أي كلام.",
+    "voice.networkError": "يتطلب التعرف على الكلام اتصالاً بالإنترنت (خدمة Apple).",
+    "voice.langUnsupported": "هذه اللغة غير مدعومة.",
+    "voice.dictHint": "تلميح: مفتاح الميكروفون في لوحة المفاتيح يعمل أيضاً دون إنترنت.",
+    "voice.error": "خطأ في التعرف على الكلام."
   }
 };
 

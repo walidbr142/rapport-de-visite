@@ -209,3 +209,25 @@ body {
 .task-check.done { background: var(--ok); border-color: var(--ok); }
 .task-row { display: flex; gap: 12px; align-items: flex-start; }
 .strike { text-decoration: line-through; color: var(--muted); }
+
+/* ---------- Voice input ---------- */
+.voice-bar { display: flex; align-items: center; gap: 8px; margin: 6px 0 2px; }
+.voice-mic {
+  width: 46px; height: 38px; border-radius: 10px; font-size: 19px;
+  border: 1px solid var(--line); background: var(--card); cursor: pointer;
+}
+.voice-mic.rec {
+  border-color: var(--danger); background: #fee2e2;
+  animation: voice-pulse 1.2s ease-out infinite;
+}
+@keyframes voice-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(220,38,38,.35); }
+  100% { box-shadow: 0 0 0 10px rgba(220,38,38,0); }
+}
+.voice-lang {
+  width: auto; padding: 8px; font-size: 13px; border: 1px solid var(--line);
+  border-radius: 10px; background: var(--card); color: var(--text);
+}
+.voice-status { flex: 1; font-size: 13px; color: var(--muted); }
+.voice-status.rec { color: var(--danger); font-weight: 600; }
+.voice-status.err { color: var(--danger); }

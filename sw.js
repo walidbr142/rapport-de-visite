@@ -1,5 +1,5 @@
 /* Service worker — cache-first for offline use (active over HTTPS). */
-const CACHE = "sitereport-v1";
+const CACHE = "sitereport-v2";
 const ASSETS = [
   "./",
   "index.html",
@@ -11,6 +11,7 @@ const ASSETS = [
   "js/store.js",
   "js/image.js",
   "js/zip.js",
+  "js/voice.js",
   "js/pdf.js",
   "js/views.js",
   "vendor/jspdf.umd.min.js",
