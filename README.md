@@ -1,4 +1,4 @@
-# SiteReport Web
+# Rapport de Visite
 
 Web-App (PWA) zur Baustellen-Dokumentation — laeuft vollstaendig lokal und offline
 auf dem iPhone, ohne Apple-Entwicklerkonto, ohne Mac.
@@ -54,7 +54,7 @@ Die App startet dann im Vollbild ohne Browser-UI vom eigenen Icon.
 ## Dateien
 
 ```
-SiteReportWeb/
+SiteReportWeb/        (Ordnername belassen — Anzeigename ist „Rapport de Visite")
   index.html            App-Shell
   manifest.webmanifest  PWA-Manifest
   sw.js                 Service Worker (nur unter HTTPS aktiv)

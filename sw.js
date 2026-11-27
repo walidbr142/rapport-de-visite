@@ -1,5 +1,5 @@
 /* Service worker — cache-first for offline use (active over HTTPS). */
-const CACHE = "sitereport-v2";
+const CACHE = "sitereport-v3";
 const ASSETS = [
   "./",
   "index.html",

@@ -796,7 +796,7 @@ const App = {
       const stamp = new Date().toISOString().slice(0, 10);
       const safe = (p.name || "Project").replace(/[/\\?%*|"<>":]/g, "-");
       App.closeModal();
-      await App.download(blob, `SiteReport_${safe}_${stamp}.zip`);
+      await App.download(blob, `RapportVisite_${safe}_${stamp}.zip`);
     } catch (e) {
       console.error(e);
       App.closeModal();

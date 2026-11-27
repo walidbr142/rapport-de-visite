@@ -182,7 +182,7 @@ const PDF = (() => {
     const L = new Layout(lang);
 
     // Header
-    L.text("SiteReport", { size: 48, weight: "bold" });
+    L.text("Rapport de Visite", { size: 48, weight: "bold" });
     L.y += 10;
     L.metaRow(Lang.rt(lang, "report.project"), project.name);
     L.metaRow(Lang.rt(lang, "report.client"), project.client);
@@ -237,7 +237,7 @@ const PDF = (() => {
     const safe = (project.name || "Project").replace(/[/\\?%*|"<>":]/g, "-");
     return {
       blob: doc.output("blob"),
-      filename: `SiteReport_${safe}_${stamp}_${lang}.pdf`
+      filename: `RapportVisite_${safe}_${stamp}_${lang}.pdf`
     };
   }
 

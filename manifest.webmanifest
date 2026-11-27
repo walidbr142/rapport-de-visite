@@ -1,7 +1,7 @@
 {
-  "name": "SiteReport",
-  "short_name": "SiteReport",
-  "description": "Construction site documentation",
+  "name": "Rapport de Visite",
+  "short_name": "Rapport Visite",
+  "description": "Construction site visit reports",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
