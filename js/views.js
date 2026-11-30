@@ -144,7 +144,7 @@ const App = {
     if (a === "remark" && b) return App.viewRemark(b);
     if (a === "defect-new" && b) return App.viewDefectForm(b, null);
     if (a === "defect" && b) return App.viewDefectForm(null, b);
-    if (a === "task-new") return App.viewTaskForm(null);
+    if (a === "task-new") return App.viewTaskForm(null, b || null);
     if (a === "task" && b) return App.viewTaskForm(b);
     App.viewProjects();
   },
@@ -247,6 +247,7 @@ const App = {
       }
     }
 
+    html += `<button class="btn secondary" id="proj-task" style="margin-top:10px">＋ ${Lang.t("tasks.new")}</button>`;
     html += `<div class="btn-row">
       <button class="btn secondary" id="proj-menu">${Lang.t("common.edit")} ⋯</button>
     </div>`;
@@ -257,6 +258,9 @@ const App = {
       const v = await Store.createVisit(id, coords);
       location.hash = `#/visit/${v.id}`;
     };
+    App.el.querySelector("#proj-task").onclick = () =>
+      location.hash = `#/task-new/${id}`;
+
     App.el.querySelector("#proj-menu").onclick = () => {
       App.actionSheet(p.name, [
         { label: `✏️ ${Lang.t("project.edit")}`, fn: () => location.hash = `#/project/${id}/edit` },
@@ -759,11 +763,17 @@ const App = {
     });
   },
 
-  async viewTaskForm(id) {
+  async viewTaskForm(id, presetProjectId) {
     const t = id ? await Store.getTask(id) : null;
     const projects = (await Store.listProjects()).filter(p => !p.isArchived);
-    const pid = t?.projectId || (projects[0] && projects[0].id);
+    const pid = t?.projectId || presetProjectId || (projects[0] && projects[0].id);
     const defects = pid ? await Store.defectsOfProject(pid) : [];
+
+    if (!t && !projects.length) {
+      App.set(`${App.topbar(Lang.t("tasks.new"), true)}
+        <div class="empty">${Lang.t("projects.empty")}</div>`);
+      return;
+    }
 
     App.set(`${App.topbar(Lang.t(t ? "common.edit" : "tasks.new"), true)}
       <div class="card">
@@ -801,10 +811,12 @@ const App = {
     App.el.querySelector("#t-save").onclick = async () => {
       const desc = App.el.querySelector("#t-desc").value.trim();
       if (!desc) { App.el.querySelector("#t-desc").focus(); return; }
+      const projId = App.el.querySelector("#t-proj").value;
+      if (!projId) { App.el.querySelector("#t-proj").focus(); return; }
       const due = App.el.querySelector("#t-due").value;
       const data = {
         description: desc,
-        projectId: App.el.querySelector("#t-proj").value || null,
+        projectId: projId,
         defectId: App.el.querySelector("#t-defect").value || null,
         dueDate: due ? new Date(due + "T00:00:00").getTime() : null,
         status: App.el.querySelector("#t-status").value

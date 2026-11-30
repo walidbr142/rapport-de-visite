@@ -12,6 +12,7 @@ const DB = (() => {
       const req = indexedDB.open(DB_NAME, DB_VERSION);
       req.onupgradeneeded = e => {
         const db = e.target.result;
+        const upTx = e.target.transaction;
         if (!db.objectStoreNames.contains("projects")) {
           db.createObjectStore("projects", { keyPath: "id" });
         }
@@ -35,9 +36,9 @@ const DB = (() => {
           const s = db.createObjectStore("remarks", { keyPath: "id" });
           s.createIndex("visitId", "visitId");
         }
-        // photos.remarkId index (v1 -> v2 upgrade path)
+        // photos.remarkId index — must use the upgrade transaction
         if (db.objectStoreNames.contains("photos")) {
-          const ps = db.transaction("photos").objectStore("photos");
+          const ps = upTx.objectStore("photos");
           if (!ps.indexNames.contains("remarkId")) {
             ps.createIndex("remarkId", "remarkId");
           }
