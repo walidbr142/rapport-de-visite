@@ -179,6 +179,7 @@ const PDF = (() => {
     const project = await DB.get("projects", visit.projectId);
     const photos = await Store.photosOfVisit(visitId);
     const defects = await Store.defectsOfVisit(visitId);
+    const remarks = await Store.remarksOfVisit(visitId);
 
     const L = new Layout(lang);
 
@@ -203,9 +204,24 @@ const PDF = (() => {
       L.y += 8;
     }
 
-    if (photos.length) {
+    // Numbered remarks — each with its photos and description text.
+    for (let i = 0; i < remarks.length; i++) {
+      const r = remarks[i];
+      const rphotos = photos.filter(p => p.remarkId === r.id);
+      L.ensure(140);
+      L.sectionTitle(`${Lang.rt(lang, "report.remark")} ${i + 1}`);
+      if (r.text && r.text.trim()) {
+        L.text(r.text, { size: 19 });
+        L.y += 6;
+      }
+      if (rphotos.length) await photoGrid(L, rphotos, lang);
+    }
+
+    // Photos not attached to any remark keep a generic section.
+    const unassigned = photos.filter(p => !p.remarkId);
+    if (unassigned.length) {
       L.sectionTitle(Lang.rt(lang, "report.photos"));
-      await photoGrid(L, photos, lang);
+      await photoGrid(L, unassigned, lang);
     }
 
     if (defects.length) {

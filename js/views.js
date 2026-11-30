@@ -141,6 +141,7 @@ const App = {
     if (a === "visit" && b) return App.viewVisit(b);
     if (a === "photo" && b) return App.viewPhoto(b);
     if (a === "markup" && b) return App.viewMarkup(b);
+    if (a === "remark" && b) return App.viewRemark(b);
     if (a === "defect-new" && b) return App.viewDefectForm(b, null);
     if (a === "defect" && b) return App.viewDefectForm(null, b);
     if (a === "task-new") return App.viewTaskForm(null);
@@ -278,6 +279,7 @@ const App = {
     if (!v) return App.viewProjects();
     const photos = await Store.photosOfVisit(id);
     const defects = await Store.defectsOfVisit(id);
+    const remarks = await Store.remarksOfVisit(id);
 
     let html = App.topbar(Lang.fmtDate(new Date(v.date)), true);
     html += `<div class="card">
@@ -291,6 +293,22 @@ const App = {
       <div class="card"><div class="field" style="margin:0">
         <textarea id="v-desc" placeholder="${App.esc(Lang.t("visit.descriptionPlaceholder"))}">${App.esc(v.description)}</textarea>
       </div></div>`;
+
+    html += `<div class="section-title">${Lang.t("remarks.title")}</div>`;
+    if (!remarks.length) {
+      html += `<div class="empty">${Lang.t("remarks.empty")}</div>`;
+    } else {
+      remarks.forEach((r, i) => {
+        const rphotos = Store.remarkPhotos(r, photos);
+        const snippet = (r.text || "").replace(/\s+/g, " ").trim().slice(0, 60);
+        html += `<div class="card clickable" onclick="location.hash='#/remark/${r.id}'">
+          <div class="card-title">${Lang.t("remarks.remark")} ${i + 1}</div>
+          ${snippet ? `<div class="card-sub">${App.esc(snippet)}${(r.text || "").length > 60 ? "…" : ""}</div>` : ""}
+          <div class="card-meta"><span>📷 ${rphotos.length}</span></div>
+        </div>`;
+      });
+    }
+    html += `<button class="btn secondary" id="add-remark">${Lang.t("remarks.new")}</button>`;
 
     html += `<div class="section-title">${Lang.t("photos.title")}</div>`;
     if (photos.length) {
@@ -338,6 +356,11 @@ const App = {
       ]);
     };
 
+    App.el.querySelector("#add-remark").onclick = async () => {
+      const r = await Store.createRemark(id);
+      location.hash = `#/remark/${r.id}`;
+    };
+
     App.el.querySelector("#add-defect").onclick = () =>
       location.hash = `#/defect-new/${id}`;
 
@@ -353,6 +376,103 @@ const App = {
       App.closeModal();
       App.viewVisit(visitId);
     }
+  },
+
+  // ================= REMARK =================
+  async viewRemark(id) {
+    const r = await Store.getRemark(id);
+    if (!r) { history.back(); return; }
+    const remarks = await Store.remarksOfVisit(r.visitId);
+    const photos = await Store.photosOfVisit(r.visitId);
+    const num = remarks.findIndex(x => x.id === id) + 1;
+    const attached = photos.filter(p => p.remarkId === r.id);
+
+    let html = App.topbar(`${Lang.t("remarks.remark")} ${num}`, true);
+    html += `<div class="card">
+      <div class="field" style="margin:0"><textarea id="rm-text"
+        placeholder="${App.esc(Lang.t("remarks.textPlaceholder"))}">${App.esc(r.text)}</textarea></div>
+    </div>`;
+
+    html += `<div class="section-title">${Lang.t("photos.title")}</div>`;
+    if (attached.length) {
+      html += `<div class="photo-grid">${attached.map(p => `
+        <div class="rm-thumb"><img class="thumb" src="${App.thumbUrl(p)}"
+          onclick="location.hash='#/photo/${p.id}'" loading="lazy">
+        <button class="rm-x" data-p="${p.id}" title="${App.esc(Lang.t("remarks.detach"))}">✕</button>
+        </div>`).join("")}</div>`;
+    } else {
+      html += `<div class="empty">${Lang.t("photos.empty")}</div>`;
+    }
+    html += `<button class="btn secondary" id="rm-add">📷 ${Lang.t("remarks.attach")}</button>`;
+    html += `<button class="btn danger" id="rm-del" style="margin-top:10px">${Lang.t("remark.delete")}</button>`;
+    App.set(html);
+
+    const ta = App.el.querySelector("#rm-text");
+    Voice.attach(ta);
+    ta.onchange = async e => { r.text = e.target.value; await Store.updateRemark(r); };
+
+    App.el.querySelector("#rm-add").onclick = () => {
+      App.actionSheet(Lang.t("remarks.attach"), [
+        { label: `📷 ${Lang.t("photos.camera")}`, fn: () => App.pickPhoto("camera",
+            async files => { for (const f of files) await Store.addPhoto(r.visitId, f, r.id); App.viewRemark(id); }) },
+        { label: `🖼 ${Lang.t("photos.library")}`, fn: () => App.pickPhoto("library",
+            async files => { for (const f of files) await Store.addPhoto(r.visitId, f, r.id); App.viewRemark(id); }) },
+        { label: `🖼 ${Lang.t("remarks.fromVisit")}`, fn: () => App.pickVisitPhotos(r, photos) },
+      ]);
+    };
+
+    App.el.querySelectorAll(".rm-x").forEach(b => b.onclick = async () => {
+      const p = await Store.getPhoto(b.dataset.p);
+      await Store.attachPhotoToRemark(p, null);
+      App.viewRemark(id);
+    });
+
+    App.el.querySelector("#rm-del").onclick = async () => {
+      if (await App.confirm(Lang.t("remark.delete"), Lang.t("remark.deleteConfirm"))) {
+        await Store.deleteRemark(id);
+        history.back();
+      }
+    };
+  },
+
+  /* Modal picker: attach existing visit photos to a remark (multi-select). */
+  pickVisitPhotos(remark, photos) {
+    const candidates = photos.filter(p => !p.remarkId);
+    if (!candidates.length) {
+      App.modal.innerHTML = `<div class="modal-overlay"><div class="modal">
+        <p>${Lang.t("photos.empty")}</p>
+        <button class="btn" onclick="App.closeModal()">OK</button></div></div>`;
+      return;
+    }
+    const sel = new Set();
+    App.modal.innerHTML = `
+      <div class="modal-overlay"><div class="modal" style="max-height:75vh;overflow:auto">
+        <h2>${Lang.t("remarks.select")}</h2>
+        <div class="photo-grid">${candidates.map(p =>
+          `<img class="thumb" data-p="${p.id}" src="${App.thumbUrl(p)}" loading="lazy">`).join("")}
+        </div>
+        <button class="btn" id="pk-ok" disabled>${Lang.t("remarks.confirm")} (0)</button>
+        <button class="btn secondary" onclick="App.closeModal()">${Lang.t("common.cancel")}</button>
+      </div></div>`;
+    const ok = App.modal.querySelector("#pk-ok");
+    const update = () => {
+      ok.textContent = `${Lang.t("remarks.confirm")} (${sel.size})`;
+      ok.disabled = !sel.size;
+    };
+    App.modal.querySelectorAll(".thumb").forEach(im => im.onclick = () => {
+      const pid = im.dataset.p;
+      if (sel.has(pid)) { sel.delete(pid); im.classList.remove("sel"); }
+      else { sel.add(pid); im.classList.add("sel"); }
+      update();
+    });
+    ok.onclick = async () => {
+      for (const pid of sel) {
+        const p = await Store.getPhoto(pid);
+        await Store.attachPhotoToRemark(p, remark.id);
+      }
+      App.closeModal();
+      App.viewRemark(remark.id);
+    };
   },
 
   // ================= PHOTO =================
@@ -765,6 +885,7 @@ const App = {
       for (const v of visits) {
         const photos = await Store.photosOfVisit(v.id);
         const defects = await Store.defectsOfVisit(v.id);
+        const remarks = await Store.remarksOfVisit(v.id);
         const photoDTOs = [];
         for (const photo of photos) {
           const fileName = `photos/${photo.id}.jpg`;
@@ -776,6 +897,7 @@ const App = {
           }
           photoDTOs.push({
             id: photo.id, file: fileName, markedFile: markedName,
+            remarkId: photo.remarkId || null,
             caption: photo.caption, annotations: photo.annotations,
             orderIndex: photo.orderIndex, createdAt: photo.createdAt
           });
@@ -783,6 +905,9 @@ const App = {
         manifest.project.visits.push({
           id: v.id, date: v.date, endDate: v.endDate, description: v.description,
           lat: v.lat, lon: v.lon,
+          remarks: remarks.map(r => ({
+            id: r.id, text: r.text, orderIndex: r.orderIndex, createdAt: r.createdAt
+          })),
           photos: photoDTOs,
           defects: defects.map(d => ({
             id: d.id, title: d.title, description: d.description,

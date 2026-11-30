@@ -13,7 +13,9 @@ auf dem iPhone, ohne Apple-Entwicklerkonto, ohne Mac.
 - Maengel mit Prioritaet / Status / Standort / Fotoverknuepfung
 - Aufgaben mit Faelligkeitsdatum, projektuebergreifend
 - PDF-Fotobuebicht (A4) — Sprache pro Bericht waehlbar, unabhaengig von
-  der App-Sprache (Franzoesisch / Englisch / Arabisch mit RTL)
+  der App-Sprache (Franzoesisch / Englisch / Arabisch mit RTL);
+  Bericht aus nummerierten Remarques (jeweils mit eigenen Fotos +
+  Beschreibungstext), anpassbarer Berichtstitel
 - Projekt-Export als ZIP (manifest.json + alle Fotos)
 - Sprachen: FR (Standard) / EN / AR — komplettes RTL-Layout bei Arabisch
 - Spracheingabe (Diktat) an allen Beschreibungsfeldern — Erkennungssprache

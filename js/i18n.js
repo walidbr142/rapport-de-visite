@@ -122,7 +122,19 @@ const I18N = {
     "voice.networkError": "La reconnaissance vocale nécessite une connexion internet (service Apple).",
     "voice.langUnsupported": "Cette langue n'est pas prise en charge.",
     "voice.dictHint": "Astuce : le micro du clavier iPhone fonctionne aussi hors ligne.",
-    "voice.error": "Erreur de reconnaissance vocale."
+    "voice.error": "Erreur de reconnaissance vocale.",
+    "remarks.title": "Remarques",
+    "remarks.remark": "Remarque",
+    "remarks.empty": "Aucune remarque pour l'instant.",
+    "remarks.new": "Nouvelle remarque",
+    "remarks.attach": "Joindre des photos",
+    "remarks.detach": "Retirer de la remarque",
+    "remarks.fromVisit": "Depuis les photos de la visite",
+    "remarks.select": "Sélectionner des photos",
+    "remarks.confirm": "Valider",
+    "remarks.textPlaceholder": "Décrivez ce que montrent les photos…",
+    "remark.delete": "Supprimer la remarque",
+    "remark.deleteConfirm": "La remarque sera supprimée. Les photos restent dans la visite."
   },
   en: {
     "tab.projects": "Projects",
@@ -244,7 +256,19 @@ const I18N = {
     "voice.networkError": "Speech recognition needs an internet connection (Apple service).",
     "voice.langUnsupported": "This language isn't supported.",
     "voice.dictHint": "Tip: the iPhone keyboard's mic key also works offline.",
-    "voice.error": "Speech recognition error."
+    "voice.error": "Speech recognition error.",
+    "remarks.title": "Remarks",
+    "remarks.remark": "Remark",
+    "remarks.empty": "No remarks yet.",
+    "remarks.new": "New remark",
+    "remarks.attach": "Attach photos",
+    "remarks.detach": "Remove from remark",
+    "remarks.fromVisit": "From visit photos",
+    "remarks.select": "Select photos",
+    "remarks.confirm": "Confirm",
+    "remarks.textPlaceholder": "Describe what the photos show…",
+    "remark.delete": "Delete remark",
+    "remark.deleteConfirm": "The remark will be deleted. The photos stay in the visit."
   },
   ar: {
     "tab.projects": "المشاريع",
@@ -366,7 +390,19 @@ const I18N = {
     "voice.networkError": "يتطلب التعرف على الكلام اتصالاً بالإنترنت (خدمة Apple).",
     "voice.langUnsupported": "هذه اللغة غير مدعومة.",
     "voice.dictHint": "تلميح: مفتاح الميكروفون في لوحة المفاتيح يعمل أيضاً دون إنترنت.",
-    "voice.error": "خطأ في التعرف على الكلام."
+    "voice.error": "خطأ في التعرف على الكلام.",
+    "remarks.title": "ملاحظات",
+    "remarks.remark": "ملاحظة",
+    "remarks.empty": "لا توجد ملاحظات بعد.",
+    "remarks.new": "ملاحظة جديدة",
+    "remarks.attach": "إرفاق صور",
+    "remarks.detach": "إزالة من الملاحظة",
+    "remarks.fromVisit": "من صور الزيارة",
+    "remarks.select": "اختيار الصور",
+    "remarks.confirm": "تأكيد",
+    "remarks.textPlaceholder": "صف ما تظهره الصور…",
+    "remark.delete": "حذف الملاحظة",
+    "remark.deleteConfirm": "سيتم حذف الملاحظة. تبقى الصور في الزيارة."
   }
 };
 
@@ -387,7 +423,8 @@ const REPORT_I18N = {
     "report.pageFormat": "Page %s sur %s",
     "report.photoNumber": "Photo %s",
     "report.photoMissing": "Fichier image manquant",
-    "report.defaultTitle": "Rapport de visite"
+    "report.defaultTitle": "Rapport de visite",
+    "report.remark": "Remarque"
   },
   en: {
     "report.project": "Project",
@@ -404,7 +441,8 @@ const REPORT_I18N = {
     "report.pageFormat": "Page %s of %s",
     "report.photoNumber": "Photo %s",
     "report.photoMissing": "Image file missing",
-    "report.defaultTitle": "Site visit report"
+    "report.defaultTitle": "Site visit report",
+    "report.remark": "Remark"
   },
   ar: {
     "report.project": "المشروع",
@@ -421,7 +459,8 @@ const REPORT_I18N = {
     "report.pageFormat": "صفحة %s من %s",
     "report.photoNumber": "صورة %s",
     "report.photoMissing": "ملف الصورة مفقود",
-    "report.defaultTitle": "تقرير الزيارة"
+    "report.defaultTitle": "تقرير الزيارة",
+    "report.remark": "ملاحظة"
   }
 };
 

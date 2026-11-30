@@ -3,7 +3,7 @@
 
 const DB = (() => {
   const DB_NAME = "sitereport";
-  const DB_VERSION = 1;
+  const DB_VERSION = 2;
   let _db = null;
 
   function open() {
@@ -30,6 +30,17 @@ const DB = (() => {
         if (!db.objectStoreNames.contains("tasks")) {
           const s = db.createObjectStore("tasks", { keyPath: "id" });
           s.createIndex("projectId", "projectId");
+        }
+        if (!db.objectStoreNames.contains("remarks")) {
+          const s = db.createObjectStore("remarks", { keyPath: "id" });
+          s.createIndex("visitId", "visitId");
+        }
+        // photos.remarkId index (v1 -> v2 upgrade path)
+        if (db.objectStoreNames.contains("photos")) {
+          const ps = db.transaction("photos").objectStore("photos");
+          if (!ps.indexNames.contains("remarkId")) {
+            ps.createIndex("remarkId", "remarkId");
+          }
         }
       };
       req.onsuccess = () => { _db = req.result; resolve(_db); };

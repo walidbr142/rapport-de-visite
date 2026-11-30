@@ -70,11 +70,11 @@ const Store = {
     (await DB.byIndex("photos", "visitId", visitId)).sort((a, b) => a.orderIndex - b.orderIndex),
   getPhoto: id => DB.get("photos", id),
 
-  async addPhoto(visitId, file) {
+  async addPhoto(visitId, file, remarkId = null) {
     const { full, thumb } = await Img.prepare(file);
     const existing = await DB.byIndex("photos", "visitId", visitId);
     const p = {
-      id: Store.uuid(), visitId,
+      id: Store.uuid(), visitId, remarkId,
       blob: full, thumbBlob: thumb, markedBlob: null,
       caption: "", annotations: [],
       orderIndex: existing.length, createdAt: Date.now()
@@ -85,6 +85,11 @@ const Store = {
 
   updatePhoto: p => DB.put("photos", p),
   deletePhoto: id => DB.del("photos", id),
+
+  async attachPhotoToRemark(photo, remarkId) {
+    photo.remarkId = remarkId;
+    await DB.put("photos", photo);
+  },
 
   async movePhoto(photo, targetVisitId) {
     const target = await DB.byIndex("photos", "visitId", targetVisitId);
@@ -130,5 +135,34 @@ const Store = {
     return t;
   },
 
-  deleteTask: id => DB.del("tasks", id)
+  deleteTask: id => DB.del("tasks", id),
+
+  // ---------- Remarks (numbered report sections) ----------
+  remarksOfVisit: async visitId =>
+    (await DB.byIndex("remarks", "visitId", visitId))
+      .sort((a, b) => (a.orderIndex - b.orderIndex) || (a.createdAt - b.createdAt)),
+  getRemark: id => DB.get("remarks", id),
+
+  async createRemark(visitId) {
+    const existing = await DB.byIndex("remarks", "visitId", visitId);
+    const r = {
+      id: Store.uuid(), visitId, text: "",
+      orderIndex: existing.length, createdAt: Date.now()
+    };
+    await DB.put("remarks", r);
+    return r;
+  },
+
+  updateRemark: r => DB.put("remarks", r),
+
+  /* Photos belonging to a remark. */
+  remarkPhotos(remark, visitPhotos) {
+    return visitPhotos.filter(p => p.remarkId === remark.id);
+  },
+
+  async deleteRemark(remarkId) {
+    const photos = await DB.byIndex("photos", "remarkId", remarkId);
+    for (const p of photos) { p.remarkId = null; await DB.put("photos", p); }
+    await DB.del("remarks", remarkId);
+  }
 };
