@@ -77,6 +77,7 @@ const I18N = {
     "report.title": "Rapport photo",
     "report.create": "Créer le rapport PDF",
     "report.language": "Langue du rapport",
+    "report.titleLabel": "Titre du rapport",
     "report.generating": "Génération du rapport…",
     "report.error": "Le rapport n'a pas pu être créé.",
     "report.download": "Télécharger le PDF",
@@ -198,6 +199,7 @@ const I18N = {
     "report.title": "Photo report",
     "report.create": "Create PDF report",
     "report.language": "Report language",
+    "report.titleLabel": "Report title",
     "report.generating": "Generating report…",
     "report.error": "The report could not be created.",
     "report.download": "Download PDF",
@@ -319,6 +321,7 @@ const I18N = {
     "report.title": "تقرير مصور",
     "report.create": "إنشاء تقرير PDF",
     "report.language": "لغة التقرير",
+    "report.titleLabel": "عنوان التقرير",
     "report.generating": "جارٍ إنشاء التقرير…",
     "report.error": "تعذر إنشاء التقرير.",
     "report.download": "تنزيل PDF",
@@ -383,7 +386,8 @@ const REPORT_I18N = {
     "report.status": "Statut",
     "report.pageFormat": "Page %s sur %s",
     "report.photoNumber": "Photo %s",
-    "report.photoMissing": "Fichier image manquant"
+    "report.photoMissing": "Fichier image manquant",
+    "report.defaultTitle": "Rapport de visite"
   },
   en: {
     "report.project": "Project",
@@ -399,7 +403,8 @@ const REPORT_I18N = {
     "report.status": "Status",
     "report.pageFormat": "Page %s of %s",
     "report.photoNumber": "Photo %s",
-    "report.photoMissing": "Image file missing"
+    "report.photoMissing": "Image file missing",
+    "report.defaultTitle": "Site visit report"
   },
   ar: {
     "report.project": "المشروع",
@@ -415,7 +420,8 @@ const REPORT_I18N = {
     "report.status": "الحالة",
     "report.pageFormat": "صفحة %s من %s",
     "report.photoNumber": "صورة %s",
-    "report.photoMissing": "ملف الصورة مفقود"
+    "report.photoMissing": "ملف الصورة مفقود",
+    "report.defaultTitle": "تقرير الزيارة"
   }
 };
 

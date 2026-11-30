@@ -705,9 +705,16 @@ const App = {
   // ================= REPORT =================
   async reportSheet(visit) {
     let lang = "fr";
+    let titleTouched = false;
+    const titleInput = () => App.modal.querySelector("#r-title");
+    const setTitle = () => {
+      titleInput().value = Lang.rt(lang, "report.defaultTitle");
+    };
     App.modal.innerHTML = `
       <div class="modal-overlay"><div class="modal">
         <h2>${Lang.t("report.title")}</h2>
+        <div class="field"><label>${Lang.t("report.titleLabel")}</label>
+          <input id="r-title"></div>
         <div class="field"><label>${Lang.t("report.language")}</label></div>
         <div class="pill-seg">
           ${Lang.supported.map(l => `<button data-l="${l}" class="${l === lang ? "active" : ""}">${Lang.names[l]}</button>`).join("")}
@@ -715,15 +722,19 @@ const App = {
         <button class="btn" id="r-gen">${Lang.t("report.create")}</button>
         <button class="btn secondary" id="r-cancel">${Lang.t("common.cancel")}</button>
       </div></div>`;
+    setTitle();
+    titleInput().addEventListener("input", () => { titleTouched = true; });
     App.modal.querySelectorAll(".pill-seg button").forEach(b => b.onclick = () => {
       lang = b.dataset.l;
       App.modal.querySelectorAll(".pill-seg button").forEach(x => x.classList.toggle("active", x === b));
+      if (!titleTouched) setTitle();
     });
     App.modal.querySelector("#r-cancel").onclick = () => App.closeModal();
     App.modal.querySelector("#r-gen").onclick = async () => {
       App.busy(Lang.t("report.generating"));
       try {
-        const { blob, filename } = await PDF.generate(visit.id, lang);
+        const title = titleInput().value.trim() || Lang.rt(lang, "report.defaultTitle");
+        const { blob, filename } = await PDF.generate(visit.id, lang, title);
         App.closeModal();
         await App.download(blob, filename);
       } catch (e) {

@@ -3,8 +3,9 @@
    start() must come from a user gesture.
    On iOS, audio goes to Apple's recognition service (network needed);
    processLocally is requested where the engine supports it.
-   Offline alternative always available: the iPhone keyboard's dictation
-   key (on-device on iPhone 15 Pro Max, incl. Arabic). */
+   iOS kills recognition sessions on pauses (continuous is buggy), so the
+   recognizer auto-restarts until the user taps stop — this keeps long
+   dictation uninterrupted. Offline alternative: iPhone keyboard dictation. */
 
 const Voice = {
   LANGS: [
@@ -12,9 +13,12 @@ const Voice = {
     { code: "en-GB", key: "en" },
     { code: "ar-SA", key: "ar" }
   ],
+  NO_SPEECH_LIMIT: 4,
 
   rec: null,
   ui: null,
+  wantStop: true,
+  noSpeechCount: 0,
 
   ctor() { return window.SpeechRecognition || window.webkitSpeechRecognition || null; },
   supported() { return !!Voice.ctor(); },
@@ -48,7 +52,7 @@ const Voice = {
   },
 
   toggle(field, btn, status, langCode) {
-    if (Voice.rec) { Voice.rec.stop(); return; }
+    if (Voice.rec) { Voice.wantStop = true; Voice.rec.stop(); return; }
     const Ctor = Voice.ctor();
     if (!Ctor) {
       Voice.setStatus(status, Lang.t("voice.unsupported"), "err");
@@ -58,12 +62,14 @@ const Voice = {
     const rec = new Ctor();
     rec.lang = langCode;
     rec.interimResults = true;
-    rec.continuous = false;
+    rec.continuous = false;   // iOS: continuous=true swallows final results
     rec.maxAlternatives = 1;
     if ("processLocally" in rec) rec.processLocally = true;
 
     Voice.rec = rec;
     Voice.ui = { btn, status };
+    Voice.wantStop = false;
+    Voice.noSpeechCount = 0;
     btn.classList.add("rec");
     btn.textContent = "⏹";
     btn.title = Lang.t("voice.stop");
@@ -75,11 +81,24 @@ const Voice = {
         if (res.isFinal) final += res[0].transcript;
         else interim += res[0].transcript;
       }
-      if (final.trim()) Voice.append(field, final.trim());
-      else if (interim) Voice.setStatus(status, interim, "rec");
+      if (final.trim()) {
+        Voice.noSpeechCount = 0;
+        Voice.append(field, final.trim());
+      } else if (interim) {
+        Voice.setStatus(status, interim, "rec");
+      }
     };
 
     rec.onerror = e => {
+      if (e.error === "aborted" || Voice.wantStop) return;
+      if (e.error === "no-speech") {
+        // Silence doesn't end the session — user may just be pausing.
+        Voice.noSpeechCount++;
+        if (Voice.noSpeechCount < Voice.NO_SPEECH_LIMIT) {
+          Voice.setStatus(status, Lang.t("voice.recording"), "rec");
+          return; // onend will restart
+        }
+      }
       const map = {
         "not-allowed": "voice.denied",
         "service-not-allowed": "voice.denied",
@@ -88,23 +107,29 @@ const Voice = {
         "network": "voice.networkError",
         "language-not-supported": "voice.langUnsupported"
       };
-      if (e.error !== "aborted") {
-        Voice.setStatus(status,
-          Lang.t(map[e.error] || "voice.error") + " " + Lang.t("voice.dictHint"), "err");
-      }
-      Voice.reset();
+      Voice.setStatus(status,
+        Lang.t(map[e.error] || "voice.error") + " " + Lang.t("voice.dictHint"), "err");
+      Voice.wantStop = true;
     };
 
     rec.onend = () => {
-      const ui = Voice.ui;
-      Voice.reset();
-      if (ui && ui.status.dataset.state === "rec") Voice.setStatus(ui.status, "", "");
+      if (!Voice.wantStop && Voice.rec === rec) {
+        // Auto-restart so pauses don't cut dictation on iOS.
+        setTimeout(() => {
+          if (!Voice.wantStop && Voice.rec === rec) {
+            try { rec.start(); }
+            catch (err) { Voice.finish(); }
+          }
+        }, 150);
+        return;
+      }
+      Voice.finish();
     };
 
     try { rec.start(); }
     catch (err) {
       Voice.setStatus(status, Lang.t("voice.unsupported"), "err");
-      Voice.reset();
+      Voice.finish();
     }
   },
 
@@ -122,6 +147,12 @@ const Voice = {
     el.className = "voice-status" + (state ? " " + state : "");
   },
 
+  finish() {
+    const ui = Voice.ui;
+    if (ui && ui.status.dataset.state === "rec") Voice.setStatus(ui.status, "", "");
+    Voice.reset();
+  },
+
   reset() {
     const ui = Voice.ui;
     if (ui) {
@@ -131,5 +162,6 @@ const Voice = {
     }
     Voice.rec = null;
     Voice.ui = null;
+    Voice.wantStop = true;
   }
 };

@@ -172,8 +172,9 @@ const PDF = (() => {
     layout.y += 16;
   }
 
-  /* Main entry: generate report for visitId in lang → { blob, filename } */
-  async function generate(visitId, lang) {
+  /* Main entry: generate report for visitId in lang → { blob, filename }
+     title: custom report title shown at the top of page 1. */
+  async function generate(visitId, lang, title) {
     const visit = await DB.get("visits", visitId);
     const project = await DB.get("projects", visit.projectId);
     const photos = await Store.photosOfVisit(visitId);
@@ -182,7 +183,7 @@ const PDF = (() => {
     const L = new Layout(lang);
 
     // Header
-    L.text("Rapport de Visite", { size: 48, weight: "bold" });
+    L.text(title || Lang.rt(lang, "report.defaultTitle"), { size: 48, weight: "bold" });
     L.y += 10;
     L.metaRow(Lang.rt(lang, "report.project"), project.name);
     L.metaRow(Lang.rt(lang, "report.client"), project.client);
