@@ -863,16 +863,16 @@ const App = {
     });
     App.modal.querySelector("#r-cancel").onclick = () => App.closeModal();
     App.modal.querySelector("#r-gen").onclick = async () => {
+      const title = titleInput().value.trim() || Lang.rt(lang, "report.defaultTitle");
       App.busy(Lang.t("report.generating"));
       try {
-        const title = titleInput().value.trim() || Lang.rt(lang, "report.defaultTitle");
         const { blob, filename } = await PDF.generate(visit.id, lang, title);
         App.closeModal();
         await App.download(blob, filename);
       } catch (e) {
         console.error(e);
         App.closeModal();
-        alert(Lang.t("report.error"));
+        alert(Lang.t("report.error") + (e && e.message ? "\n" + e.message : ""));
       }
     };
   },
