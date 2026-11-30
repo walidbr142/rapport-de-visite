@@ -1,5 +1,5 @@
-/* Service worker — cache-first for offline use (active over HTTPS). */
-const CACHE = "sitereport-v3";
+/* Service worker — network-first for fresh deploys, cache fallback offline. */
+const CACHE = "sitereport-v4";
 const ASSETS = [
   "./",
   "index.html",
@@ -11,9 +11,9 @@ const ASSETS = [
   "js/store.js",
   "js/image.js",
   "js/zip.js",
-  "js/voice.js",
   "js/pdf.js",
   "js/views.js",
+  "js/voice.js",
   "vendor/jspdf.umd.min.js",
   "icon-180.png",
   "icon-512.png"
@@ -33,7 +33,16 @@ self.addEventListener("activate", e => {
 });
 
 self.addEventListener("fetch", e => {
+  if (e.request.method !== "GET") return;
   e.respondWith(
-    caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request))
+    fetch(e.request)
+      .then(resp => {
+        if (resp.ok) {
+          const clone = resp.clone();
+          caches.open(CACHE).then(c => c.put(e.request, clone));
+        }
+        return resp;
+      })
+      .catch(() => caches.match(e.request, { ignoreSearch: true }))
   );
 });
