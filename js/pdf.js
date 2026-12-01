@@ -52,28 +52,18 @@ const PDF = (() => {
   }
 
   /* ---------- cover page ---------- */
-  function renderCover(project, visit, title, lang, bgImage) {
+  function renderCover(project, visit, title, lang) {
     const { c, ctx } = newCanvas();
     const rtl = Lang.isRTL(lang);
     const cx = PW / 2;
 
-    // Background image (cover-fit) with light wash for readability
-    if (bgImage) {
-      const scale = Math.max(PW / bgImage.width, PH / bgImage.height);
-      const bw = bgImage.width * scale, bh = bgImage.height * scale;
-      ctx.drawImage(bgImage, (PW - bw) / 2, (PH - bh) / 2, bw, bh);
-      ctx.fillStyle = "rgba(255,255,255,.72)";
-      ctx.fillRect(0, 0, PW, PH);
-    }
-
-    // Dark gray top bar with "Procès-Verbal"
-    ctx.fillStyle = "rgba(38,38,42,.94)";
+    // Accent band
+    ctx.fillStyle = ACCENT;
     ctx.fillRect(0, 0, PW, 130);
     ctx.fillStyle = "#fff";
-    ctx.font = font(30, "800");
+    ctx.font = font(26, "700");
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.direction = "ltr";
-    ctx.fillText("PROCÈS-VERBAL", cx, 65);
+    ctx.fillText(Lang.rt(lang, "report.kindLabel").toUpperCase(), cx, 65);
 
     let y = 210;
 
@@ -109,7 +99,7 @@ const PDF = (() => {
     const boxH = pad * 2 + 44 + rows.length * rowH;
     const boxY = y;
 
-    ctx.fillStyle = "rgba(255,255,255,.96)";
+    ctx.fillStyle = SOFT;
     ctx.strokeStyle = LINE;
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -361,18 +351,6 @@ const PDF = (() => {
     layout.y += 20;
   }
 
-  /* Load cover background once (same-origin asset). */
-  let _coverImg = null, _coverTried = false;
-  function loadCoverImage() {
-    if (_coverTried) return Promise.resolve(_coverImg);
-    return new Promise(resolve => {
-      const im = new Image();
-      im.onload = () => { _coverImg = im; _coverTried = true; resolve(im); };
-      im.onerror = () => { _coverTried = true; resolve(null); };
-      im.src = "cover-bg.jpg";
-    });
-  }
-
   /* ---------- main ---------- */
   async function generate(visitId, lang, title) {
     const visit = await DB.get("visits", visitId);
@@ -383,7 +361,7 @@ const PDF = (() => {
     const tasks = (await DB.byIndex("tasks", "projectId", project.id))
       .filter(t => t.status !== "done");
 
-    const cover = renderCover(project, visit, title, lang, await loadCoverImage());
+    const cover = renderCover(project, visit, title, lang);
     const headerDate = Lang.fmtDateTime(new Date(visit.date), lang);
     const L = new Layout(lang, { project: project.name, date: headerDate });
 

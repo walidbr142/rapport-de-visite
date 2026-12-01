@@ -1,5 +1,5 @@
 /* Service worker — network-first for fresh deploys, cache fallback offline. */
-const CACHE = "sitereport-v4";
+const CACHE = "sitereport-v5";
 const ASSETS = [
   "./",
   "index.html",
@@ -16,6 +16,7 @@ const ASSETS = [
   "js/voice.js",
   "vendor/jspdf.umd.min.js",
   "cover-bg.jpg",
+  "app-bg.jpg",
   "icon-180.png",
   "icon-512.png"
 ];

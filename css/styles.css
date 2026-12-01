@@ -13,6 +13,7 @@
   --info: #2563EB;
   --radius: 14px;
   --tabbar-h: 60px;
+  --brandbar-h: calc(44px + env(safe-area-inset-top));
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -26,6 +27,26 @@ body {
   overscroll-behavior-y: none;
   -webkit-font-smoothing: antialiased;
 }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1;
+  background:
+    linear-gradient(rgba(244,245,247,.84), rgba(244,245,247,.84)),
+    url("../app-bg.jpg") center / cover no-repeat;
+}
+
+/* ---------- Brand bar ---------- */
+#brandbar {
+  position: sticky; top: 0; z-index: 20;
+  height: var(--brandbar-h);
+  padding-top: env(safe-area-inset-top);
+  box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center;
+  background: #2F3439;
+  color: #F4F5F7;
+  font-size: 14px; font-weight: 800;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  box-shadow: 0 1px 4px rgba(16,24,40,.25);
+}
 
 #app {
   max-width: 640px;
@@ -37,7 +58,7 @@ body {
 /* ---------- Top bar ---------- */
 .topbar {
   display: flex; align-items: center; gap: 10px;
-  padding: 16px 0 12px; position: sticky; top: 0; z-index: 5;
+  padding: 16px 0 12px; position: sticky; top: var(--brandbar-h); z-index: 5;
   background: rgba(244,245,247,.88);
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
