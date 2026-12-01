@@ -988,6 +988,11 @@ const App = {
       <div class="card">
         <div class="kv"><span class="k">${Lang.t("settings.photos")}</span><span>${fmt(photosSize)} (${photos.length})</span></div>
       </div>
+      <div class="section-title">${Lang.t("settings.backup")}</div>
+      <div class="card" id="backup-card">
+        <p style="color:var(--muted);font-size:13px;margin:0">${Lang.t("settings.backupInfo")}</p>
+        <div id="backup-list" style="margin-top:8px"><div class="kv"><span class="k">${Lang.t("settings.backupLast")}</span><span>…</span></div></div>
+      </div>
       <div class="section-title">${Lang.t("settings.about")}</div>
       <div class="card">
         <div class="kv"><span class="k">${Lang.t("settings.version")}</span><span>1.0.0</span></div>
@@ -1000,6 +1005,35 @@ const App = {
       App.applyI18n();
       App.viewSettings();
     });
+
+    // Backup snapshots (pre-migration copies) — emergency restore.
+    const snaps = await DB.snapshots();
+    const list = App.el.querySelector("#backup-list");
+    if (list) {
+      if (!snaps.length) {
+        list.innerHTML = `<p style="color:var(--muted);font-size:13px;margin:0">${Lang.t("settings.backupNone")}</p>`;
+      } else {
+        const s = snaps[0];
+        const dateStr = new Date(s.ts).toLocaleString(Lang.localeTag());
+        const total = Object.values(s.counts).reduce((a, b) => a + b, 0);
+        list.innerHTML = `<div class="kv"><span class="k">${Lang.t("settings.backupLast")}</span><span>${dateStr} (${total})</span></div>
+          <button class="btn secondary small" id="btn-restore" style="margin-top:10px">${Lang.t("settings.backupRestore")}</button>`;
+        list.querySelector("#btn-restore").onclick = async ev => {
+          if (!confirm(Lang.t("settings.backupConfirm", dateStr))) return;
+          ev.target.disabled = true;
+          ev.target.textContent = Lang.t("settings.backupRestoring");
+          try {
+            await DB.restore(s.ts);
+            alert(Lang.t("settings.backupDone"));
+            location.reload();
+          } catch (err) {
+            console.error(err);
+            ev.target.disabled = false;
+            ev.target.textContent = Lang.t("settings.backupRestore");
+          }
+        };
+      }
+    }
   },
 
   applyI18n() {

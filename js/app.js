@@ -6,6 +6,12 @@
   App.applyI18n();
   App.init();
 
+  // Ask the browser to never evict our data under storage pressure.
+  // (Without this, iOS may wipe IndexedDB of little-used web apps.)
+  if (navigator.storage && navigator.storage.persist) {
+    try { await navigator.storage.persist(); } catch (e) {}
+  }
+
   await DB.open();
   App.route();
 
