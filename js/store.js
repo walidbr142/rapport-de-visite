@@ -146,7 +146,7 @@ const Store = {
   async createRemark(visitId) {
     const existing = await DB.byIndex("remarks", "visitId", visitId);
     const r = {
-      id: Store.uuid(), visitId, text: "",
+      id: Store.uuid(), visitId, text: "", kind: "remark",
       orderIndex: existing.length, createdAt: Date.now()
     };
     await DB.put("remarks", r);

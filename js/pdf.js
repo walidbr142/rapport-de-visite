@@ -208,8 +208,9 @@ const PDF = (() => {
     for (let i = 0; i < remarks.length; i++) {
       const r = remarks[i];
       const rphotos = photos.filter(p => p.remarkId === r.id);
+      const kindTag = r.kind === "defect" ? ` · ${Lang.rt(lang, "report.defectTag")}` : "";
       L.ensure(140);
-      L.sectionTitle(`${Lang.rt(lang, "report.remark")} ${i + 1}`);
+      L.sectionTitle(`${Lang.rt(lang, "report.remark")} ${i + 1}${kindTag}`);
       if (r.text && r.text.trim()) {
         L.text(r.text, { size: 19 });
         L.y += 6;

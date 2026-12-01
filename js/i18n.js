@@ -134,7 +134,10 @@ const I18N = {
     "remarks.confirm": "Valider",
     "remarks.textPlaceholder": "Décrivez ce que montrent les photos…",
     "remark.delete": "Supprimer la remarque",
-    "remark.deleteConfirm": "La remarque sera supprimée. Les photos restent dans la visite."
+    "remark.deleteConfirm": "La remarque sera supprimée. Les photos restent dans la visite.",
+    "remark.kind": "Type de remarque",
+    "remark.kindSimple": "Remarque simple",
+    "remark.kindDefect": "Défaut"
   },
   en: {
     "tab.projects": "Projects",
@@ -268,7 +271,10 @@ const I18N = {
     "remarks.confirm": "Confirm",
     "remarks.textPlaceholder": "Describe what the photos show…",
     "remark.delete": "Delete remark",
-    "remark.deleteConfirm": "The remark will be deleted. The photos stay in the visit."
+    "remark.deleteConfirm": "The remark will be deleted. The photos stay in the visit.",
+    "remark.kind": "Remark type",
+    "remark.kindSimple": "Simple remark",
+    "remark.kindDefect": "Defect"
   },
   ar: {
     "tab.projects": "المشاريع",
@@ -402,7 +408,10 @@ const I18N = {
     "remarks.confirm": "تأكيد",
     "remarks.textPlaceholder": "صف ما تظهره الصور…",
     "remark.delete": "حذف الملاحظة",
-    "remark.deleteConfirm": "سيتم حذف الملاحظة. تبقى الصور في الزيارة."
+    "remark.deleteConfirm": "سيتم حذف الملاحظة. تبقى الصور في الزيارة.",
+    "remark.kind": "نوع الملاحظة",
+    "remark.kindSimple": "ملاحظة عادية",
+    "remark.kindDefect": "عيب"
   }
 };
 
@@ -424,7 +433,8 @@ const REPORT_I18N = {
     "report.photoNumber": "Photo %s",
     "report.photoMissing": "Fichier image manquant",
     "report.defaultTitle": "Rapport de visite",
-    "report.remark": "Remarque"
+    "report.remark": "Remarque",
+    "report.defectTag": "Défaut"
   },
   en: {
     "report.project": "Project",
@@ -442,7 +452,8 @@ const REPORT_I18N = {
     "report.photoNumber": "Photo %s",
     "report.photoMissing": "Image file missing",
     "report.defaultTitle": "Site visit report",
-    "report.remark": "Remark"
+    "report.remark": "Remark",
+    "report.defectTag": "Defect"
   },
   ar: {
     "report.project": "المشروع",
@@ -460,7 +471,8 @@ const REPORT_I18N = {
     "report.photoNumber": "صورة %s",
     "report.photoMissing": "ملف الصورة مفقود",
     "report.defaultTitle": "تقرير الزيارة",
-    "report.remark": "ملاحظة"
+    "report.remark": "ملاحظة",
+    "report.defectTag": "عيب"
   }
 };
 

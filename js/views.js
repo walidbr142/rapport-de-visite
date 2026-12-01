@@ -219,6 +219,10 @@ const App = {
     const p = await Store.getProject(id);
     if (!p) return App.viewProjects();
     const visits = await Store.visitsOfProject(id);
+    const projTasks = (await Store.listTasks())
+      .filter(t => t.projectId === id)
+      .sort((a, b) => ({ inProgress: 0, open: 1, done: 2 }[a.status] - { inProgress: 0, open: 1, done: 2 }[b.status])
+        || ((a.dueDate || Infinity) - (b.dueDate || Infinity)));
 
     let html = App.topbar(p.name, true);
     html += `<div class="card">
@@ -242,6 +246,21 @@ const App = {
           <div class="card-meta">
             <span>📷 ${photoCount}</span><span>⚠️ ${defectCount}</span>
             ${v.endDate == null ? `<span class="badge open">${Lang.t("visit.inProgress")}</span>` : ""}
+          </div>
+        </div>`;
+      }
+    }
+
+    html += `<div class="section-title">${Lang.t("tasks.title")}</div>`;
+    if (!projTasks.length) {
+      html += `<div class="empty">${Lang.t("tasks.empty")}</div>`;
+    } else {
+      for (const t of projTasks) {
+        html += `<div class="card clickable" onclick="location.hash='#/task/${t.id}'">
+          <div class="card-title ${t.status === "done" ? "strike" : ""}">${App.esc(t.description)}</div>
+          <div class="card-meta">
+            ${t.dueDate ? `<span>📅 ${Lang.fmtDate(new Date(t.dueDate))}</span>` : ""}
+            ${App.statusBadge(t.status)}
           </div>
         </div>`;
       }
@@ -282,7 +301,6 @@ const App = {
     const v = await Store.getVisit(id);
     if (!v) return App.viewProjects();
     const photos = await Store.photosOfVisit(id);
-    const defects = await Store.defectsOfVisit(id);
     const remarks = await Store.remarksOfVisit(id);
 
     let html = App.topbar(Lang.fmtDate(new Date(v.date)), true);
@@ -324,19 +342,6 @@ const App = {
     }
     html += `<button class="btn secondary" id="add-photo">📷 ${Lang.t("photos.add")}</button>`;
 
-    html += `<div class="section-title">${Lang.t("defects.title")}</div>`;
-    if (!defects.length) {
-      html += `<div class="empty">${Lang.t("defects.empty")}</div>`;
-    } else {
-      defects.forEach(d => {
-        html += `<div class="card clickable" onclick="location.hash='#/defect/${d.id}'">
-          <div class="card-title">${App.esc(d.title)}</div>
-          <div class="card-meta">${App.prioBadge(d.priority)} ${App.statusBadge(d.status)}</div>
-        </div>`;
-      });
-    }
-    html += `<button class="btn secondary" id="add-defect">⚠️ ${Lang.t("defects.new")}</button>`;
-
     html += `<div class="btn-row" style="margin-top:18px">
       <button class="btn" id="report">📄 ${Lang.t("report.create")}</button>
     </div>`;
@@ -365,9 +370,6 @@ const App = {
       location.hash = `#/remark/${r.id}`;
     };
 
-    App.el.querySelector("#add-defect").onclick = () =>
-      location.hash = `#/defect-new/${id}`;
-
     App.el.querySelector("#report").onclick = () => App.reportSheet(v);
   },
 
@@ -393,6 +395,11 @@ const App = {
 
     let html = App.topbar(`${Lang.t("remarks.remark")} ${num}`, true);
     html += `<div class="card">
+      <div class="field"><label>${Lang.t("remark.kind")}</label>
+        <div class="pill-seg" id="rm-kind">
+          <button data-k="remark" class="${r.kind !== "defect" ? "active" : ""}">${Lang.t("remark.kindSimple")}</button>
+          <button data-k="defect" class="${r.kind === "defect" ? "active" : ""}">${Lang.t("remark.kindDefect")}</button>
+        </div></div>
       <div class="field" style="margin:0"><textarea id="rm-text"
         placeholder="${App.esc(Lang.t("remarks.textPlaceholder"))}">${App.esc(r.text)}</textarea></div>
     </div>`;
@@ -414,6 +421,12 @@ const App = {
     const ta = App.el.querySelector("#rm-text");
     Voice.attach(ta);
     ta.onchange = async e => { r.text = e.target.value; await Store.updateRemark(r); };
+
+    App.el.querySelectorAll("#rm-kind button").forEach(b => b.onclick = async () => {
+      r.kind = b.dataset.k;
+      App.el.querySelectorAll("#rm-kind button").forEach(x => x.classList.toggle("active", x === b));
+      await Store.updateRemark(r);
+    });
 
     App.el.querySelector("#rm-add").onclick = () => {
       App.actionSheet(Lang.t("remarks.attach"), [
