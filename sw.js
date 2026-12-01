@@ -15,6 +15,7 @@ const ASSETS = [
   "js/views.js",
   "js/voice.js",
   "vendor/jspdf.umd.min.js",
+  "cover-bg.jpg",
   "icon-180.png",
   "icon-512.png"
 ];
