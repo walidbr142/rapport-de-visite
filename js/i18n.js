@@ -434,7 +434,12 @@ const REPORT_I18N = {
     "report.photoMissing": "Fichier image manquant",
     "report.defaultTitle": "Rapport de visite",
     "report.remark": "Remarque",
-    "report.defectTag": "Défaut"
+    "report.defectTag": "Défaut",
+    "report.kindLabel": "Rapport de visite",
+    "report.details": "Détails du projet",
+    "report.actions": "Actions à mener",
+    "report.confidential": "Document confidentiel — usage interne",
+    "report.signoff": "Fait à ________________________, le ________________________"
   },
   en: {
     "report.project": "Project",
@@ -453,7 +458,12 @@ const REPORT_I18N = {
     "report.photoMissing": "Image file missing",
     "report.defaultTitle": "Site visit report",
     "report.remark": "Remark",
-    "report.defectTag": "Defect"
+    "report.defectTag": "Defect",
+    "report.kindLabel": "Site visit report",
+    "report.details": "Project details",
+    "report.actions": "Actions",
+    "report.confidential": "Confidential document — internal use",
+    "report.signoff": "Done at ________________________, on ________________________"
   },
   ar: {
     "report.project": "المشروع",
@@ -472,7 +482,12 @@ const REPORT_I18N = {
     "report.photoMissing": "ملف الصورة مفقود",
     "report.defaultTitle": "تقرير الزيارة",
     "report.remark": "ملاحظة",
-    "report.defectTag": "عيب"
+    "report.defectTag": "عيب",
+    "report.kindLabel": "تقرير زيارة موقع",
+    "report.details": "تفاصيل المشروع",
+    "report.actions": "الإجراءات المطلوبة",
+    "report.confidential": "وثيقة سرية — للاستخدام الداخلي",
+    "report.signoff": "تم في ________________________ بتاريخ ________________________"
   }
 };
 
