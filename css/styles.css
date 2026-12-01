@@ -1,7 +1,7 @@
 :root {
-  --accent: #E8590C;
-  --accent-soft: rgba(232, 89, 12, .12);
-  --accent-ink: #9A3412;
+  --accent: #1E40AF;
+  --accent-soft: rgba(30, 64, 175, .12);
+  --accent-ink: #172554;
   --bg: #F4F5F7;
   --card: #ffffff;
   --text: #1F2937;
@@ -114,7 +114,7 @@ body::before {
   padding: 13px 18px; min-height: 48px;
   background: var(--accent); color: #fff; width: 100%;
   text-decoration: none;
-  box-shadow: 0 1px 3px rgba(232,89,12,.35);
+  box-shadow: 0 1px 3px rgba(30,64,175,.35);
   transition: transform .08s ease, opacity .15s ease;
 }
 .btn:active { transform: scale(.98); }

@@ -1,5 +1,5 @@
 /* Service worker — network-first for fresh deploys, cache fallback offline. */
-const CACHE = "sitereport-v5";
+const CACHE = "sitereport-v6";
 const ASSETS = [
   "./",
   "index.html",
